@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Squid Game Auto-Play</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background: #000; 
+            height: 100vh;
+            overflow: hidden;
+        }
+        #invisibleBtn {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            z-index: 9999;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <audio id="player" autoplay loop>
+        <source src="https://www.dropbox.com/scl/fi/9mlw4qr5bxmb61faqptah/Squid-Game-3-Sad-Piano-Ending-Theme-Piano-Version.mp3?rlkey=127ftvlhd5orj45zmedaitr8j&st=z40h18y0&dl=1" type="audio/mpeg">
+    </audio>
+
+    <button id="invisibleBtn" title="Play"></button>
+
+    <script>
+        const player = document.getElementById('player');
+        player.volume = 0.8;
+        
+        // Первая попытка автозапуска
+        player.play().catch(e => {
+            // Если заблокировано - имитируем клик
+            setTimeout(() => {
+                document.getElementById('invisibleBtn').click();
+            }, 100);
+        });
+        
+        // Обработчик для кнопки
+        document.getElementById('invisibleBtn').onclick = () => {
+            player.play();
+        };
+    </script>
+</body>
+</html>
